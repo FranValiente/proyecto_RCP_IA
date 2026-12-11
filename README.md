@@ -46,13 +46,25 @@ On the held-out test videos, detections and role classification were reviewed vi
 ## Repository structure
 
 ```
-├── src/
-│   └── metricas/
-│       ├── metricas.py             # Metric extraction from the CSV files
-│       └── predicciones_videos/    # Prediction CSVs per video
-├── models/                         # Trained weights
-├── requirements.txt
-└── README.md
+├── .python-version
+├── pyproject.toml
+├── uv.lock
+├── README.md
+└── src/
+   ├── deteccion_inicial/
+   │ ├── get_frames.py # Extract frames from the videos
+   │ ├── rename_frames.py # Rename extracted frames
+   │ ├── merge_datasets.py # Merge annotated datasets
+   │ ├── train_val_split.py # Split the dataset into train and val
+   │ ├── finetune_yolo.py # YOLO26 fine-tuning
+   │ └── detect.py # Inference on videos
+   ├── metricas/
+   │ ├── generate_csv.py # Export per-frame detections to CSV
+   │ └── metricas.py # Metric extraction from the CSV files
+   └── generacion_resultados/
+   ├── complete_pipeline.py # End-to-end pipeline: video → metrics → report
+   ├── generate_document.py # Per-session report generation
+   └── prueba.py # Test script
 ```
 
 ## Quick start
